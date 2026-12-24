@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Pernikahan & Kisah Cinta</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+     <link rel="stylesheet" href="aprltrywedding.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sakura: {
+                            50: '#fff0f5',
+                            100: '#ffe5ec',
+                            200: '#ffc8d6',
+                            300: '#ffb7c5',
+                            400: '#ff8fab',
+                            500: '#f46b84',
+                            600: '#d94b67',
+                        },
+                        rosegold: '#d4a373',
+                        burgundy: '#5c2c35',
+                        softplum: '#80525b',
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+
+</head>
+<body class="font-sans antialiased selection:bg-sakura-300 selection:text-burgundy relative min-h-screen">
+
+    <!-- Ambient Soft Glowing Orbs -->
+    <div class="glow-orb w-80 h-80 bg-sakura-300/45 top-6 -left-20"></div>
+    <div class="glow-orb w-96 h-96 bg-rosegold/25 bottom-12 -right-20" style="animation-delay: -5s;"></div>
+    <div class="glow-orb w-72 h-72 bg-pink-200/50 top-1/2 left-1/3" style="animation-delay: -8s;"></div>
+
+    <!-- Fullscreen Sakura Canvas FX -->
+    <canvas id="sakuraCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <!-- 1. NAVBAR GLASSMORPHISM -->
+    <header class="fixed top-0 left-0 right-0 z-30 px-3 sm:px-5 pt-3 sm:pt-4">
+        <nav class="max-w-6xl mx-auto glass rounded-full px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+            <!-- Brand -->
+            <a href="#beranda" class="flex items-center gap-2 shrink-0 group">
+                <span class="w-8 h-8 rounded-full bg-gradient-to-br from-sakura-300 to-sakura-500 flex items-center justify-center text-white shadow-sm group-hover:rotate-45 transition-transform duration-500">
+                    <i class="fa-solid fa-fan text-xs sm:text-sm"></i>
+                </span>
+                <span class="font-serif font-bold text-base sm:text-lg tracking-wide text-burgundy">
+                    A <span class="text-rosegold">&amp;</span> W
+                </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-5 text-sm font-medium text-softplum">
+                <a href="#beranda" class="hover:text-sakura-600 transition-colors">Beranda</a>
+                <a href="#kisah" class="hover:text-sakura-600 transition-colors">Kisah Cinta</a>
+                <a href="#undangan" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-sakura-400 to-sakura-500 text-white font-semibold shadow-sm hover:shadow-md hover:scale-105 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-ring text-xs"></i>
+                    <span>Undangan Pernikahan</span>
+                </a>
+                <a href="#rsvp" class="hover:text-sakura-600 transition-colors">RSVP</a>
+                <a href="#galeri" class="hover:text-sakura-600 transition-colors">Galeri</a>
+                <a href="#harapan" class="hover:text-sakura-600 transition-colors">Pohon Harapan</a>
+            </div>
+
+            <!-- Mobile Highlight & Surat Button -->
+            <div class="flex items-center gap-2">
+                <a href="#undangan" class="lg:hidden text-[11px] sm:text-xs font-semibold px-3 py-1.5 rounded-full bg-gradient-to-r from-sakura-400 to-sakura-500 text-white shadow-sm flex items-center gap-1">
+                    <i class="fa-solid fa-ring text-[10px]"></i>
+                    <span>Undangan</span>
+                </a>
+                <button onclick="openModal('loveLetterModal')" class="text-[11px] sm:text-xs font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/90 hover:bg-white border border-rosegold/50 text-burgundy shadow-sm transition-all flex items-center gap-1.5">
+                    <i class="fa-regular fa-envelope-open text-sakura-500"></i>
+                    <span class="hidden sm:inline">Surat Cinta</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="relative z-20">
+
+        <!-- 2. HERO SECTION -->
+        <section id="beranda" class="min-h-screen flex items-center justify-center px-4 pt-28 pb-16 relative">
+            <!-- Decorative Vertical Japanese Calligraphy -->
+            <div class="hidden xl:flex flex-col items-center gap-3 absolute left-10 top-1/2 -translate-y-1/2 text-sakura-500/55 select-none pointer-events-none">
+                <span class="vertical-jp font-serif text-2xl font-bold tracking-widest">永遠の愛</span>
+                <div class="w-px h-16 bg-gradient-to-b from-rosegold/60 to-transparent"></div>
+            </div>
+            <div class="hidden xl:flex flex-col items-center gap-3 absolute right-10 top-1/2 -translate-y-1/2 text-sakura-500/55 select-none pointer-events-none">
+                <span class="vertical-jp font-serif text-2xl font-bold tracking-widest">結婚招待</span>
+                <div class="w-px h-16 bg-gradient-to-b from-rosegold/60 to-transparent"></div>
+            </div>
+
+            <div class="max-w-3xl w-full text-center glass-strong gold-border rounded-[2.5rem] px-6 py-12 sm:px-12 sm:py-16 relative overflow-hidden">
+                <!-- Decorative Top Corner Sakura SVG -->
+                <div class="absolute -top-8 -right-8 w-44 h-44 opacity-30 pointer-events-none">
+                    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="130" cy="70" r="24" fill="#ffb7c5"/>
+                        <circle cx="155" cy="95" r="18" fill="#ff8fab"/>
+                        <circle cx="108" cy="96" r="20" fill="#ffe5ec"/>
+                        <circle cx="132" cy="112" r="16" fill="#ffb7c5"/>
+                        <circle cx="132" cy="90" r="8" fill="#d4a373"/>
+                    </svg>
+                </div>
+
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sakura-100/90 border border-rosegold/40 text-burgundy text-xs sm:text-sm font-medium mb-6 animate-float">
+                    <span class="font-serif font-bold text-sakura-600">永遠の愛</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-rosegold"></span>
+                    <span>The Wedding &amp; Love Story</span>
+                </div>
+
+                <!-- Couple Names -->
+                <h1 class="font-serif italic text-5xl sm:text-5xl md:text-7xl text-burgundy leading-tight drop-shadow-sm">
+                    Aprilia Kurniasih
+                </h1>
+
+                <div class="flex items-center justify-center gap-4 my-2 sm:my-3">
+                    <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-rosegold"></span>
+                    <span class="w-10 h-10 rounded-full bg-sakura-100 border border-rosegold/60 flex items-center justify-center text-sakura-500 shadow-inner">
+                        <i class="fa-solid fa-heart text-sm animate-pulse"></i>
+                    </span>
+                    <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-rosegold"></span>
+                </div>
+
+                <h1 class="font-serif italic text-4xl sm:text-5xl md:text-7xl text-burgundy leading-tight drop-shadow-sm">
+                    Wahyudi Tri Pamungkas
+                </h1>
+
+                <p class="font-serif italic text-lg sm:text-xl text-softplum max-w-xl mx-auto leading-relaxed mb-8">
+                    "Seperti kelopak sakura yang mekar indah di musim semi, izinkan kami mengikat janji suci untuk selamanya."
+                </p>
+
+                <!-- Main CTA Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="#undangan" class="btn-glow px-7 py-3.5 rounded-full bg-gradient-to-r from-sakura-400 via-sakura-500 to-rose-400 text-white font-semibold text-sm sm:text-base shadow-lg hover:scale-105 transition-all flex items-center gap-2.5">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                        <span>Buka Undangan</span>
+                    </a>
+                    <a href="#rsvp" class="px-7 py-3.5 rounded-full bg-white/85 hover:bg-white border border-rosegold/50 text-burgundy font-semibold text-sm sm:text-base shadow-sm hover:shadow-md transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-hands-praying text-sakura-500"></i>
+                        <span>Kirim Doa</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3 & 4. KISAH CINTA: LOVE COUNTER + SURAT CINTA INTERAKTIF -->
+        <section id="kisah" class="py-16 sm:py-24 px-4">
+            <div class="max-w-5xl mx-auto reveal">
+                <div class="text-center mb-10">
+                    <span class="font-serif italic text-sakura-600 text-base sm:text-lg tracking-wider">Kisah &amp; Perjalanan Cinta</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-burgundy mt-1">Waktu Kebersamaan Kita</h2>
+                    <p class="text-sm text-softplum mt-2">Menghitung setiap detik berharga Aprilia &amp; Wahyudi</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Love Counter -->
+                    <div class="lg:col-span-8 glass rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-sakura-200/80">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-2xl bg-sakura-100 border border-rosegold/40 flex items-center justify-center text-sakura-500">
+                                    <i class="fa-regular fa-heart text-lg"></i>
+                                </span>
+                                <div>
+                                    <p class="text-xs text-softplum">Dimulai Sejak</p>
+                                    <p id="startDateLabel" class="font-bold text-burgundy text-sm sm:text-base">24 Juni 2018</p>
+                                </div>
+                            </div>
+                            <button onclick="openDateModal()" class="text-xs px-4 py-2 rounded-full bg-white/85 hover:bg-white border border-rosegold/40 text-burgundy font-semibold shadow-sm transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-pen-to-square text-sakura-500"></i>
+                                <span>Ubah Tanggal</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                            <div class="bg-white/75 rounded-2xl p-4 text-center border border-white shadow-sm">
+                                <span id="countDays" class="block text-3xl sm:text-4xl font-bold text-sakura-600 tabular-nums">0</span>
+                                <span class="text-xs font-medium text-softplum mt-1 block">Hari</span>
+                            </div>
+                            <div class="bg-white/75 rounded-2xl p-4 text-center border border-white shadow-sm">
+                                <span id="countHours" class="block text-3xl sm:text-4xl font-bold text-sakura-600 tabular-nums">00</span>
+                                <span class="text-xs font-medium text-softplum mt-1 block">Jam</span>
+                            </div>
+                            <div class="bg-white/75 rounded-2xl p-4 text-center border border-white shadow-sm">
+                                <span id="countMinutes" class="block text-3xl sm:text-4xl font-bold text-sakura-600 tabular-nums">00</span>
+                                <span class="text-xs font-medium text-softplum mt-1 block">Menit</span>
+                            </div>
+                            <div class="bg-white/75 rounded-2xl p-4 text-center border border-white shadow-sm">
+                                <span id="countSeconds" class="block text-3xl sm:text-4xl font-bold text-sakura-500 tabular-nums">00</span>
+                                <span class="text-xs font-medium text-softplum mt-1 block">Detik</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Love Letter Card -->
+                    <div onclick="openModal('loveLetterModal')" class="lg:col-span-4 glass gold-border rounded-[2rem] p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-pointer group hover:-translate-y-1 transition-all">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-sakura-300 to-sakura-500 text-white flex items-center justify-center text-2xl shadow-md mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                        </div>
+                        <p class="font-serif text-xs uppercase tracking-widest text-rosegold font-bold">Pesan Spesial</p>
+                        <h3 class="font-script text-4xl text-burgundy mt-1">Surat Cinta</h3>
+                        <p class="text-xs text-softplum mt-2 leading-relaxed">Ketuk amplop ini untuk membaca sepucuk surat romantis untuk kalian berdua.</p>
+                        <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-sakura-600 group-hover:translate-x-1 transition-transform">
+                            Baca Sekarang <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SESI UNDANGAN PERNIKAHAN (WEDDING INVITATION - MENONJOL & LENGKAP) -->
+        <section id="undangan" class="py-16 sm:py-24 px-4 relative">
+            <div class="max-w-5xl mx-auto reveal">
+                <!-- Header Undangan -->
+                <div class="text-center mb-10">
+                    <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-sakura-100 border border-rosegold/50 text-burgundy text-xs font-semibold tracking-wider uppercase mb-3">
+                        <i class="fa-solid fa-ring text-sakura-500"></i> Wedding Invitation
+                    </span>
+                    <h2 class="font-script text-5xl sm:text-7xl text-burgundy leading-tight">Undangan Pernikahan</h2>
+                    <p class="text-sm sm:text-base text-softplum mt-2 max-w-xl mx-auto">
+                        Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk menjadi bagian dari hari bahagia kami.
+                    </p>
+                </div>
+
+                <!-- Sapaan Personal Tamu (?to=Nama+Tamu) -->
+                <div class="glass gold-border rounded-3xl p-5 sm:p-6 max-w-2xl mx-auto mb-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-center sm:text-left">
+                        <p class="text-[11px] uppercase tracking-widest text-rosegold font-bold">Kepada Yth. Bapak / Ibu / Saudara/i</p>
+                        <p id="guestNameDisplay" class="font-serif font-bold text-2xl sm:text-3xl text-burgundy mt-0.5">Tamu Undangan Terhormat</p>
+                    </div>
+                    <button onclick="openGuestLinkModal()" class="text-xs font-semibold px-4 py-2.5 rounded-full bg-white hover:bg-sakura-100 border border-rosegold/50 text-burgundy shadow-sm transition-all flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-user-pen text-sakura-500"></i>
+                        <span>Ubah Nama Tamu</span>
+                    </button>
+                </div>
+
+                <!-- Kartu Pembuka & Profil Kedua Mempelai -->
+                <div class="glass-strong gold-border rounded-[2.5rem] p-7 sm:p-12 text-center relative overflow-hidden mb-10">
+                    <p class="font-serif text-lg sm:text-2xl text-burgundy font-semibold mb-1">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+                    <p class="text-xs sm:text-sm font-semibold text-sakura-600 mb-3">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+                    <p class="text-xs sm:text-sm text-softplum max-w-2xl mx-auto leading-relaxed mb-10">
+                        Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah, perkenankanlah kami merangkai kasih sayang yang Kau ciptakan di antara putra-putri kami:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-11 items-center gap-8 md:gap-4">
+                        <!-- Mempelai Wanita -->
+                        <div class="md:col-span-5 flex flex-col items-center">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1.5 bg-gradient-to-br from-rosegold via-sakura-300 to-sakura-500 shadow-lg mb-4">
+                                <div class="w-full h-full rounded-full bg-sakura-50 flex items-center justify-center border-2 border-white text-sakura-500 text-4xl">
+                                    <i class="fa-solid fa-spa"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-script text-4xl sm:text-4xl text-burgundy leading-tight">Aprilia Kurniasih</h3>
+                            <p class="text-xs font-semibold text-rosegold uppercase tracking-wider mt-2">Mempelai Wanita</p>
+                            <p class="text-xs sm:text-sm text-softplum mt-1">Putri dari Bapak King &amp; Ibu Queen</p>
+                        </div>
+
+                        <!-- Ampersand -->
+                        <div class="md:col-span-1 flex items-center justify-center">
+                            <span class="w-12 h-12 rounded-full bg-sakura-100 border border-rosegold flex items-center justify-center font-script text-3xl text-sakura-600 shadow-sm">&amp;</span>
+                        </div>
+
+                        <!-- Mempelai Pria -->
+                        <div class="md:col-span-5 flex flex-col items-center">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1.5 bg-gradient-to-br from-sakura-400 via-rosegold to-sakura-300 shadow-lg mb-4">
+                                <div class="w-full h-full rounded-full bg-sakura-50 flex items-center justify-center border-2 border-white text-rosegold text-4xl">
+                                    <i class="fa-solid fa-fan"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-script text-4xl sm:text-4xl text-burgundy leading-tight">Wahyudi Tri Pamungkas</h3>
+                            <p class="text-xs font-semibold text-rosegold uppercase tracking-wider mt-2">Mempelai Pria</p>
+                            <p class="text-xs sm:text-sm text-softplum mt-1">Putra dari Bapak Madsurat &amp; Ibu Sumiati</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Countdown Menuju Hari Bahagia -->
+                <div class="glass rounded-[2rem] p-6 sm:p-8 mb-10">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-sakura-200/80">
+                        <div>
+                            <p class="text-xs font-bold text-rosegold uppercase tracking-widest">Menuju Hari Bahagia</p>
+                            <p id="weddingDateLabel" class="font-serif font-bold text-xl sm:text-2xl text-burgundy mt-0.5">Minggu, 20 Juni 2027</p>
+                        </div>
+                        <button onclick="openWeddingDateModal()" class="text-xs sm:text-sm px-4 py-2 rounded-full bg-white/85 hover:bg-white border border-rosegold/50 text-burgundy font-semibold shadow-sm transition-all flex items-center gap-2">
+                            <i class="fa-regular fa-calendar-check text-sakura-500"></i>
+                            <span>Atur Tanggal Acara</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
+                        <div class="bg-white/80 rounded-2xl p-4 text-center border border-white shadow-sm">
+                            <span id="wedDays" class="block text-3xl sm:text-5xl font-bold text-sakura-600 tabular-nums">0</span>
+                            <span class="text-xs font-medium text-softplum mt-1 block">Hari</span>
+                        </div>
+                        <div class="bg-white/80 rounded-2xl p-4 text-center border border-white shadow-sm">
+                            <span id="wedHours" class="block text-3xl sm:text-5xl font-bold text-sakura-600 tabular-nums">00</span>
+                            <span class="text-xs font-medium text-softplum mt-1 block">Jam</span>
+                        </div>
+                        <div class="bg-white/80 rounded-2xl p-4 text-center border border-white shadow-sm">
+                            <span id="wedMinutes" class="block text-3xl sm:text-5xl font-bold text-sakura-600 tabular-nums">00</span>
+                            <span class="text-xs font-medium text-softplum mt-1 block">Menit</span>
+                        </div>
+                        <div class="bg-white/80 rounded-2xl p-4 text-center border border-white shadow-sm">
+                            <span id="wedSeconds" class="block text-3xl sm:text-5xl font-bold text-sakura-500 tabular-nums">00</span>
+                            <span class="text-xs font-medium text-softplum mt-1 block">Detik</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dua Kartu Acara: Akad Nikah & Resepsi -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                    <!-- Akad Nikah -->
+                    <div class="glass gold-border rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between text-center">
+                        <div>
+                            <span class="w-14 h-14 mx-auto rounded-2xl bg-sakura-100 text-sakura-500 flex items-center justify-center text-2xl mb-4 shadow-inner">
+                                <i class="fa-solid fa-ring"></i>
+                            </span>
+                            <h3 class="font-script text-4xl sm:text-5xl text-burgundy">Akad Nikah</h3>
+                            <p class="font-serif text-xs uppercase tracking-widest text-rosegold font-bold mb-5">Sacred Ceremony</p>
+                            <div class="space-y-2.5 text-sm text-softplum bg-white/65 rounded-2xl p-5 border border-sakura-100">
+                                <p class="font-semibold text-burgundy"><i class="fa-regular fa-calendar text-sakura-500 mr-2"></i><span id="akadDateText">Minggu, 20 Juni 2027</span></p>
+                                <p><i class="fa-regular fa-clock text-sakura-500 mr-2"></i>08.00 – 10.00 WIB</p>
+                                <p class="font-semibold text-burgundy pt-1">Masjid KJRI TOKYO</p>
+                                <p class="text-xs leading-relaxed">TOKYO KEN, SHINJUKU</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                            <a href="https://maps.google.com/?q=Kebayoran+Baru+Jakarta+Selatan" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-white hover:bg-sakura-100 border border-rosegold/50 text-xs font-semibold text-burgundy shadow-sm transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-map-location-dot text-sakura-500"></i> Buka Google Maps
+                            </a>
+                            <button onclick="downloadICS('Akad Nikah Aprilia & Wahyudi', '08:00', '10:00')" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-sakura-400 to-sakura-500 text-white text-xs font-semibold shadow-sm hover:shadow-md transition-all flex items-center gap-2">
+                                <i class="fa-regular fa-calendar-plus"></i> Simpan ke Kalender (.ics)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Resepsi Pernikahan -->
+                    <div class="glass gold-border rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between text-center">
+                        <div>
+                            <span class="w-14 h-14 mx-auto rounded-2xl bg-sakura-100 text-sakura-500 flex items-center justify-center text-2xl mb-4 shadow-inner">
+                                <i class="fa-solid fa-champagne-glasses"></i>
+                            </span>
+                            <h3 class="font-script text-4xl sm:text-5xl text-burgundy">Resepsi Pernikahan</h3>
+                            <p class="font-serif text-xs uppercase tracking-widest text-rosegold font-bold mb-5">Wedding Reception</p>
+                            <div class="space-y-2.5 text-sm text-softplum bg-white/65 rounded-2xl p-5 border border-sakura-100">
+                                <p class="font-semibold text-burgundy"><i class="fa-regular fa-calendar text-sakura-500 mr-2"></i><span id="resepsiDateText">Minggu, 20 Juni 2027</span></p>
+                                <p><i class="fa-regular fa-clock text-sakura-500 mr-2"></i>11.00 – 14.00 WIB</p>
+                                <p class="font-semibold text-burgundy pt-1">TWONHALL KJRI OSAKA</p>
+                                <p class="text-xs leading-relaxed">OSAKA KEN, SHIMANOE</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                            <a href="https://maps.google.com/?q=Kemang+Raya+Jakarta+Selatan" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-white hover:bg-sakura-100 border border-rosegold/50 text-xs font-semibold text-burgundy shadow-sm transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-map-location-dot text-sakura-500"></i> Buka Google Maps
+                            </a>
+                            <button onclick="downloadICS('Resepsi Pernikahan Aprilia & Wahyudi', '11:00', '14:00')" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-sakura-400 to-sakura-500 text-white text-xs font-semibold shadow-sm hover:shadow-md transition-all flex items-center gap-2">
+                                <i class="fa-regular fa-calendar-plus"></i> Simpan ke Kalender (.ics)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulir RSVP & Buku Tamu -->
+                <div id="rsvp" class="glass rounded-[2rem] p-6 sm:p-10 mb-10 scroll-mt-24">
+                    <div class="text-center mb-6">
+                        <span class="font-serif italic text-sakura-600 text-base">Konfirmasi Kehadiran</span>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mt-0.5">RSVP &amp; Buku Tamu</h3>
+                        <p class="text-xs sm:text-sm text-softplum mt-1">Mohon konfirmasi kehadiran Anda beserta doa terbaik untuk kami.</p>
+                    </div>
+
+                    <!-- Statistik Tamu -->
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-8">
+                        <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl py-3 px-2 text-center">
+                            <span id="rsvpHadirCount" class="block text-2xl font-bold text-emerald-600 tabular-nums">0</span>
+                            <span class="text-[11px] font-semibold text-emerald-700">Tamu Hadir</span>
+                        </div>
+                        <div class="bg-amber-50/90 border border-amber-200 rounded-2xl py-3 px-2 text-center">
+                            <span id="rsvpRaguCount" class="block text-2xl font-bold text-amber-600 tabular-nums">0</span>
+                            <span class="text-[11px] font-semibold text-amber-700">Masih Ragu</span>
+                        </div>
+                        <div class="bg-rose-50/90 border border-rose-200 rounded-2xl py-3 px-2 text-center">
+                            <span id="rsvpTidakCount" class="block text-2xl font-bold text-rose-600 tabular-nums">0</span>
+                            <span class="text-[11px] font-semibold text-rose-700">Tidak Hadir</span>
+                        </div>
+                    </div>
+
+                    <form id="rsvpForm" class="max-w-2xl mx-auto space-y-4 mb-8">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="rsvpName" class="block text-xs font-semibold text-burgundy mb-1.5">Nama Lengkap</label>
+                                <input id="rsvpName" type="text" required placeholder="Masukkan nama Anda"
+                                    class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-sakura-200 focus:outline-none focus:ring-2 focus:ring-sakura-400 text-sm text-burgundy">
+                            </div>
+                            <div>
+                                <label for="rsvpGuests" class="block text-xs font-semibold text-burgundy mb-1.5">Jumlah Tamu</label>
+                                <select id="rsvpGuests" class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-sakura-200 focus:outline-none focus:ring-2 focus:ring-sakura-400 text-sm text-burgundy">
+                                    <option value="1">1 Orang</option>
+                                    <option value="2" selected>2 Orang</option>
+                                    <option value="3">3 Orang</option>
+                                    <option value="4">4 Orang</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="rsvpStatus" class="block text-xs font-semibold text-burgundy mb-1.5">Status Kehadiran</label>
+                            <select id="rsvpStatus" class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-sakura-200 focus:outline-none focus:ring-2 focus:ring-sakura-400 text-sm text-burgundy">
+                                <option value="Hadir">Hadir</option>
+                                <option value="Masih Ragu">Masih Ragu</option>
+                                <option value="Tidak Hadir">Tidak Hadir</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="rsvpMessage" class="block text-xs font-semibold text-burgundy mb-1.5">Pesan &amp; Doa</label>
+                            <textarea id="rsvpMessage" rows="3" required placeholder="Tuliskan doa terbaik untuk Aprilia & Wahyudi..."
+                                class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-sakura-200 focus:outline-none focus:ring-2 focus:ring-sakura-400 text-sm text-burgundy resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sakura-400 to-sakura-500 hover:from-sakura-500 hover:to-rose-500 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Kirim Konfirmasi Kehadiran</span>
+                        </button>
+                    </form>
+
+                    <!-- Daftar Ucapan RSVP Real-time -->
+                    <div id="rsvpList" class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-96 overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Amplop Digital (Wedding Gift) -->
+                <div class="glass gold-border rounded-[2rem] p-6 sm:p-10 text-center">
+                    <span class="font-serif italic text-sakura-600 text-base">Wedding Gift</span>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mt-0.5">Amplop Digital</h3>
+                    <p class="text-xs sm:text-sm text-softplum mt-2 max-w-md mx-auto mb-6">
+                        Doa restu Anda adalah hadiah terindah bagi kami. Namun apabila memberi adalah ungkapan tanda kasih, Anda dapat memberikannya secara cashless.
+                    </p>
+
+                    <button onclick="toggleGiftSection()" class="px-6 py-3 rounded-full bg-white hover:bg-sakura-100 border border-rosegold/50 text-burgundy font-semibold text-sm shadow-sm transition-all inline-flex items-center gap-2">
+                        <i class="fa-solid fa-gift text-sakura-500"></i>
+                        <span id="giftToggleLabel">Tampilkan Amplop Digital</span>
+                    </button>
+
+                    <div id="giftCardsWrapper" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto mt-7 text-left">
+                        <div class="bg-gradient-to-br from-white/95 to-sakura-50/95 rounded-2xl p-6 border border-rosegold/40 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-bold text-sm text-sky-700 tracking-wide">BANK BCA</span>
+                                <i class="fa-solid fa-building-columns text-rosegold"></i>
+                            </div>
+                            <p class="text-xs text-softplum">Atas Nama</p>
+                            <p class="font-semibold text-sm text-burgundy mb-3">Aprilia Kurniasih</p>
+                            <p class="font-mono text-xl font-bold text-burgundy tracking-wider mb-4">1234 5678 90</p>
+                            <button onclick="copyText('1234567890', 'Berhasil disalin! (BCA)')" class="w-full py-2.5 rounded-xl bg-sakura-100 hover:bg-sakura-200 text-burgundy text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i> Salin Nomor
+                            </button>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-white/95 to-sakura-50/95 rounded-2xl p-6 border border-rosegold/40 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-bold text-sm text-indigo-700 tracking-wide">BANK MANDIRI</span>
+                                <i class="fa-solid fa-wallet text-rosegold"></i>
+                            </div>
+                            <p class="text-xs text-softplum">Atas Nama</p>
+                            <p class="font-semibold text-sm text-burgundy mb-3">Wahyudi Tri Pamungkas</p>
+                            <p class="font-mono text-xl font-bold text-burgundy tracking-wider mb-4">1370 0012 3456 7</p>
+                            <button onclick="copyText('1370001234567', 'Berhasil disalin! (Mandiri)')" class="w-full py-2.5 rounded-xl bg-sakura-100 hover:bg-sakura-200 text-burgundy text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i> Salin Nomor
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. GALERI KENANGAN INTERAKTIF -->
+        <section id="galeri" class="py-16 sm:py-24 px-4">
+            <div class="max-w-5xl mx-auto reveal">
+                <div class="text-center mb-12">
+                    <span class="font-serif italic text-sakura-600 text-base">Momen Berharga</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-burgundy mt-1">Galeri Kenangan Manis</h2>
+                    <p class="text-sm text-softplum mt-2 max-w-lg mx-auto">
+                        Klik gambar untuk memperbesar, atau tekan <strong>"Ganti Foto"</strong> untuk memilih foto dari perangkat Anda.
+                    </p>
+                </div>
+
+                <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- 7. POHON HARAPAN (EMA WOODEN BOARD) -->
+        <section id="harapan" class="py-16 sm:py-24 px-4">
+            <div class="max-w-5xl mx-auto reveal">
+                <div class="text-center mb-10">
+                    <span class="font-serif italic text-sakura-600 text-base">絵馬の願い</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-burgundy mt-1">Pohon Harapan (Ema)</h2>
+                    <p class="text-sm text-softplum mt-2">
+                        Gantungkan doa &amp; harapan indah bergaya papan kayu <em>Ema</em> ala Jepang untuk Aprilia &amp; Wahyudi.
+                    </p>
+                </div>
+
+                <div class="glass rounded-[2rem] p-6 sm:p-8 max-w-2xl mx-auto mb-12">
+                    <form id="wishForm" class="space-y-4">
+                        <div>
+                            <label for="wishSender" class="block text-xs font-semibold text-burgundy mb-1.5">Dari Siapa?</label>
+                            <input id="wishSender" type="text" required placeholder="Contoh: Wahyudi / Aprilia / Sahabat"
+                                class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-sakura-200 focus:outline-none focus:ring-2 focus:ring-sakura-400 text-sm text-burgundy">
+                        </div>
+                        <div>
+                            <label for="wishMessage" class="block text-xs font-semibold text-burgundy mb-1.5">Harapan &amp; Doa</label>
+                            <textarea id="wishMessage" rows="3" required placeholder="Tuliskan harapan indah di bawah pohon sakura..."
+                                class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-sakura-200 focus:outline-none focus:ring-2 focus:ring-sakura-400 text-sm text-burgundy resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sakura-400 to-sakura-500 hover:from-sakura-500 hover:to-rose-500 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Gantungkan di Pohon Harapan</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div id="wishWall" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- 8. FOOTER ROMANTIS -->
+        <footer class="py-12 px-4 text-center relative z-20">
+            <div class="max-w-xl mx-auto glass gold-border rounded-3xl px-6 py-8">
+                <p class="font-serif italic text-sakura-600 text-lg mb-1">Forever &amp; Always</p>
+                <p class="font-script text-4xl text-burgundy">Pamungkas  &amp;Kurniasih</p>
+                <p class="text-xs text-softplum mt-2 mb-5">Terima kasih atas doa &amp; kehadiran Anda di bawah indahnya bunga sakura.</p>
+                <a href="#beranda" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/90 hover:bg-sakura-100 border border-rosegold/50 text-xs font-semibold text-burgundy shadow-sm transition-all">
+                    <i class="fa-solid fa-arrow-up text-sakura-500"></i>
+                    <span>Kembali ke Atas</span>
+                </a>
+            </div>
+        </footer>
+    </main>
+
+    <!-- FLOATING CONTROL TOOLBAR (FX & MUSIC) -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5 items-end">
+        <button onclick="triggerSakuraStorm()" title="Hujan Sakura!"
+            class="glass-strong w-12 h-12 rounded-full flex items-center justify-center text-sakura-500 hover:bg-white hover:scale-110 transition-all shadow-lg border border-rosegold/40">
+            <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+        </button>
+
+        <button onclick="cycleSakuraIntensity()" title="Atur Intensitas Angin"
+            class="glass-strong px-4 h-11 rounded-full flex items-center gap-2 text-xs font-semibold text-burgundy hover:bg-white hover:scale-105 transition-all shadow-lg border border-rosegold/40">
+            <i class="fa-solid fa-wind text-sakura-500"></i>
+            <span id="intensityLabel">Normal</span>
+        </button>
+
+        <button onclick="toggleMusic()" title="Putar Kotak Musik"
+            class="glass-strong w-12 h-12 rounded-full flex items-center justify-center text-sakura-500 hover:bg-white hover:scale-110 transition-all shadow-lg border border-rosegold/40">
+            <i id="musicIcon" class="fa-solid fa-music text-lg"></i>
+        </button>
+    </div>
+
+    <!-- MODAL 1: SURAT CINTA -->
+    <div id="loveLetterModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-burgundy/40 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'loveLetterModal')">
+        <div class="modal-content glass-strong gold-border rounded-[2rem] max-w-lg w-full p-7 sm:p-9 relative">
+            <button onclick="closeModal('loveLetterModal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-sakura-100 hover:bg-sakura-200 text-burgundy flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-5">
+                <span class="inline-flex w-14 h-14 rounded-full bg-gradient-to-br from-sakura-300 to-sakura-500 text-white items-center justify-center text-2xl shadow-md mb-3">
+                    <i class="fa-solid fa-heart"></i>
+                </span>
+                <p class="font-serif italic text-rosegold font-bold text-sm">Sepucuk Surat Cinta</p>
+                <h3 class="font-script text-4xl text-burgundy mt-1">Untuk Aprilia &amp; Wahyudi</h3>
+            </div>
+            <div class="space-y-4 text-sm sm:text-base text-burgundy/90 leading-relaxed text-center bg-white/70 rounded-2xl p-5 border border-sakura-200/70">
+                <p>Di antara ribuan musim yang datang dan pergi, cinta kalian berdua adalah musim semi terindah yang tak pernah layu.</p>
+                <p>Semoga langkah suci <strong>Aprilia Kurniasih</strong> &amp; <strong>Wahyudi Tri Pamungkas</strong> selalu dipenuhi tawa, keberkahan, dan kasih sayang yang abadi hingga akhir masa.</p>
+                <p class="font-serif italic text-sakura-600 font-semibold pt-1">"いつまでも一緒に、幸せに。" — Selamanya bersama dalam bahagia.</p>
+            </div>
+            <div class="mt-6 text-center">
+                <button onclick="closeModal('loveLetterModal'); triggerSakuraStorm();" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-sakura-400 to-sakura-500 text-white text-sm font-semibold shadow-md hover:scale-105 transition-all">
+                    Tutup dengan Hujan Sakura
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: UBAH TANGGAL JADIAN -->
+    <div id="dateModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-burgundy/40 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'dateModal')">
+        <div class="modal-content glass-strong rounded-[2rem] max-w-sm w-full p-6 relative">
+            <button onclick="closeModal('dateModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sakura-100 hover:bg-sakura-200 text-burgundy flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-serif text-2xl font-bold text-burgundy mb-1">Tanggal Jadian</h3>
+            <p class="text-xs text-softplum mb-4">Pilih tanggal dimulainya kisah cinta kalian.</p>
+            <input id="dateInput" type="date" class="w-full px-4 py-3 rounded-2xl bg-white border border-sakura-200 focus:outline-none focus:ring-2 focus:ring-sakura-400 text-burgundy text-sm mb-5">
+            <button onclick="saveStartDate()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sakura-400 to-sakura-500 text-white font-semibold text-sm shadow-md">Simpan Tanggal</button>
+        </div>
+    </div>
+
+    <!-- MODAL 3: UBAH TANGGAL ACARA PERNIKAHAN -->
+    <div id="weddingDateModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-burgundy/40 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'weddingDateModal')">
+        <div class="modal-content glass-strong rounded-[2rem] max-w-sm w-full p-6 relative">
+            <button onclick="closeModal('weddingDateModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sakura-100 hover:bg-sakura-200 text-burgundy flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-serif text-2xl font-bold text-burgundy mb-1">Atur Tanggal Acara</h3>
+            <p class="text-xs text-softplum mb-4">Ubah tanggal hitung mundur hari pernikahan.</p>
+            <input id="weddingDateInput" type="date" class="w-full px-4 py-3 rounded-2xl bg-white border border-sakura-200 focus:outline-none focus:ring-2 focus:ring-sakura-400 text-burgundy text-sm mb-5">
+            <button onclick="saveWeddingDate()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sakura-400 to-sakura-500 text-white font-semibold text-sm shadow-md">Simpan Tanggal Acara</button>
+        </div>
+    </div>
+
+    <!-- MODAL 4: UBAH NAMA TAMU & SALIN LINK PERSONAL -->
+    <div id="guestLinkModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-burgundy/40 backdrop-blur-sm" onclick="closeModalOnBackdrop(event, 'guestLinkModal')">
+        <div class="modal-content glass-strong rounded-[2rem] max-w-md w-full p-6 sm:p-7 relative">
+            <button onclick="closeModal('guestLinkModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sakura-100 hover:bg-sakura-200 text-burgundy flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-serif text-2xl font-bold text-burgundy mb-1">Ubah Nama Tamu</h3>
+            <p class="text-xs text-softplum mb-4">Buat tautan undangan personal dengan parameter <code>?to=Nama+Tamu</code>.</p>
+            <input id="guestLinkInput" type="text" placeholder="Contoh: Budi Santoso & Keluarga" oninput="updateGeneratedGuestLink()"
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-sakura-200 focus:outline-none focus:ring-2 focus:ring-sakura-400 text-burgundy text-sm mb-4">
+            <div class="bg-sakura-50 border border-sakura-200 rounded-2xl p-3 mb-4">
+                <p class="text-[11px] font-semibold text-sakura-600 mb-1">Tautan Undangan Personal:</p>
+                <p id="generatedGuestLink" class="text-xs text-burgundy break-all font-mono">-</p>
+            </div>
+            <div class="flex gap-2.5">
+                <button onclick="applyGuestNameNow()" class="flex-1 py-2.5 rounded-2xl bg-white border border-rosegold/50 hover:bg-sakura-100 text-burgundy font-semibold text-xs">Terapkan</button>
+                <button onclick="copyGeneratedGuestLink()" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-sakura-400 to-sakura-500 text-white font-semibold text-xs shadow-md">Salin Tautan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: PREVIEW GALERI FOTO -->
+    <div id="photoModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-burgundy/55 backdrop-blur-md" onclick="closeModalOnBackdrop(event, 'photoModal')">
+        <div class="modal-content glass-strong rounded-[2rem] max-w-2xl w-full p-4 sm:p-6 relative">
+            <button onclick="closeModal('photoModal')" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white hover:bg-sakura-100 text-burgundy flex items-center justify-center shadow-md">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="modalPhotoImg" src="" alt="Preview Kenangan" class="w-full max-h-[65vh] object-cover rounded-2xl shadow-sm">
+            <div class="pt-4 text-center">
+                <h4 id="modalPhotoTitle" class="font-serif font-bold text-2xl text-burgundy"></h4>
+                <p id="modalPhotoDesc" class="text-sm text-softplum mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="hiddenPhotoUpload" accept="image/*" class="hidden">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-burgundy/95 text-white text-xs sm:text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+   <script src="js/7HELPERS.js" defer></script>
+  <script src="js/1SAKURA.js" defer></script>
+  <script src="js/2LOVE.js" defer></script>
+  <script src="js/3WEDDING.js" defer></script>
+  <script src="js/4GALERI.js" defer></script>
+  <script src="js/5POHON.js" defer></script>
+  <script src="js/6AUDIO.js" defer></script>
+
+</body>
+</html>
